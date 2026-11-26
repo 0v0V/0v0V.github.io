@@ -405,6 +405,55 @@ body.is-home .site-title {
   }
 }
 
+// Name label that floats above each icon on hover / keyboard focus.
+.social-icon[data-tooltip] {
+  position: relative;
+
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    z-index: 20;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  &:focus-visible::after,
+  &.social-icon--tooltip-hidden::after {
+    transition-duration: 0.1s;
+  }
+
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (hover: hover) {
+    &:hover::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  }
+
+  // Yield to the "Email copied" bubble after a click.
+  &.social-icon--tooltip-hidden::after {
+    opacity: 0 !important;
+  }
+}
+
 .social-links--footer {
   margin-top: 0;
   gap: 0;

@@ -154,9 +154,18 @@
     }
 
     emailIcons.forEach(function (icon) {
+      ["mouseleave", "blur"].forEach(function (type) {
+        icon.addEventListener(type, function () {
+          icon.classList.remove("social-icon--tooltip-hidden");
+        });
+      });
+
       icon.addEventListener("click", function (event) {
         var email = icon.getAttribute("data-email");
         if (!email) return;
+
+        // Hide the hover label so it doesn't overlap the "copied" bubble.
+        icon.classList.add("social-icon--tooltip-hidden");
 
         var x = event.clientX;
         var y = event.clientY;
